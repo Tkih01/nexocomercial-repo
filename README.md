@@ -72,13 +72,3 @@ nexocomercial-repo/
     └── intranet/index.php
 ```
 
-## Cómo subir este repositorio a GitHub
-
-```bash
-git init
-git add .
-git commit -m "feat: infraestructura inicial documentada de NexoComercial"
-git branch -M main
-git remote add origin https://github.com/TU_USUARIO/nexocomercial-servidores.git
-git push -u origin main
-```

@@ -1,0 +1,37 @@
+[global]
+   workgroup = WORKGROUP
+   server string = SRV-FINAL NexoComercial
+   server min protocol = SMB2
+   server signing = mandatory
+   log file = /var/log/samba/log.%m
+   max log size = 1000
+   security = user
+
+[Publico]
+   comment = Carpeta general NexoComercial
+   path = /srv/nexo/publico
+   browseable = yes
+   read only = no
+   valid users = @ventas, @contabilidad, @ti
+   create mask = 0664
+   directory mask = 2775
+
+[Ventas]
+   comment = Documentos de Ventas
+   path = /srv/nexo/ventas
+   browseable = yes
+   read only = no
+   valid users = @ventas
+   force group = ventas
+   create mask = 0660
+   directory mask = 2770
+
+[Contabilidad]
+   comment = Documentos de Contabilidad
+   path = /srv/nexo/contabilidad
+   browseable = yes
+   read only = no
+   valid users = @contabilidad
+   force group = contabilidad
+   create mask = 0660
+   directory mask = 2770

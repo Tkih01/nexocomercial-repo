@@ -1,0 +1,12 @@
+# Propuesta de configuración WireGuard VPN (NO incluir llaves privadas reales en Git)
+[Interface]
+Address = 10.10.0.1/24
+ListenPort = 51820
+PrivateKey = <SERVER_PRIVATE_KEY>
+PostUp = iptables -A FORWARD -i %i -j ACCEPT; iptables -t nat -A POSTROUTING -o enp0s8 -j MASQUERADE
+PostDown = iptables -D FORWARD -i %i -j ACCEPT; iptables -t nat -D POSTROUTING -o enp0s8 -j MASQUERADE
+
+# Cliente remoto autorizado (ejemplo: personal de Ventas)
+[Peer]
+PublicKey = <CLIENT_PUBLIC_KEY>
+AllowedIPs = 10.10.0.2/32

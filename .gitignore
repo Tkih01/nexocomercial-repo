@@ -1,0 +1,13 @@
+# Secretos y entorno local
+.env
+*.key
+*.pem
+*.crt
+
+# Respaldos y archivos temporales
+*.tar.gz
+*.sql.gz
+*.log
+evidencias/raw/
+.DS_Store
+Thumbs.db
